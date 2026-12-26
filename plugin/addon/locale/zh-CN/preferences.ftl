@@ -93,6 +93,8 @@ pref-skipClean                    = 跳过清理步骤（可能增强兼容性�
 pref-disableRichTextTranslate     = 禁用富文本翻译（可能增强兼容性）
 pref-translateTableText           = 翻译表格文本（实验性）
 pref-skipReferences = 跳过参考文献列表翻译（实验性；不影响正文引用）
+pref-skipFigureTextTranslation = 跳过图片内部文字翻译（实验性）
+pref-skipFigureTextTranslation-description = 保留图片、架构图和统计图内部的原始文字及布局，正常翻译图注和正文，避免中英文文字叠加。
 pref-prettierTables = 更美观的表格
 pref-onlyIncludeTranslatedPage    = 仅保留实际翻译的页面（仅设置跳过/选择页面时生效）
 
@@ -137,7 +139,7 @@ pref-notice-gitee-label = 🌷 Gitee：
 pref-notice-docs-label = 🌷 文档：
 pref-notice-free = 🌷 本插件免费开源，请勿在任何渠道付费购买；QQ 群号与入群口令见仓库主页。
 
-pref-ocrConflict = 强制 OCR 期间暂停增强表格和数学兼容，保留原有设置。仍可使用原生表格文本翻译。
+pref-ocrConflict = 强制 OCR 期间暂停增强表格、数学兼容和图内文字保护，保留原有设置。仍可使用原生表格文本翻译。
 
 pref-openai-compatible =
     .label = OpenAI 兼容接口

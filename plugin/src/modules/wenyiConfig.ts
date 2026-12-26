@@ -146,6 +146,7 @@ export function translationConfig(
         autoOcr: "false",
         translateTableText: "false",
         skipReferences: "false",
+        skipFigureTextTranslation: "false",
         tableMode: "",
         ignoreCache: "false",
         onlyIncludeTranslatedPage: "false",

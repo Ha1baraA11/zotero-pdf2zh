@@ -1245,14 +1245,14 @@
           threadNum:'Threads', babeldoc:'BabelDoc', qps:'QPS',
           dualMode:'Dual Mode', noWatermark:'No Watermark', ocr:'OCR', poolSize:'Pool Size',
           noDual:'Skip bilingual output', noMono:'Skip monolingual output', tableMode:'Table layout',
-          mathCompatibility:'Math compatibility', skipReferences:'Skip references', translateTableText:'Translate table text',
+          mathCompatibility:'Math compatibility', skipReferences:'Skip references', skipFigureTextTranslation:'Preserve figure text', translateTableText:'Translate table text',
           skipLastPages:'Skip last pages'
         } : {
           sourceLang:'源语言', targetLang:'目标语言', outputTypes:'输出类型',
           threadNum:'线程数', babeldoc:'BabelDoc', qps:'QPS',
           dualMode:'双语模式', noWatermark:'旧版水印兼容', ocr:'OCR', poolSize:'并发池',
           noDual:'不生成双语文件', noMono:'不生成单语文件', tableMode:'表格布局',
-          mathCompatibility:'数学公式兼容', skipReferences:'跳过参考文献', translateTableText:'翻译表格文本',
+          mathCompatibility:'数学公式兼容', skipReferences:'跳过参考文献', skipFigureTextTranslation:'保留图内文字', translateTableText:'翻译表格文本',
           skipLastPages:'跳过末页'
         };
         return Object.entries(cfg).map(([k,v]) => {
@@ -1578,8 +1578,8 @@
         const effects = task.effects || task.result?.effects;
         if (!effects) return "";
         const en = currentLang === "en";
-        const labels = en ? {references:"References", tables:"Enhanced tables", math:"Math"}
-                          : {references:"参考文献", tables:"增强表格", math:"数学兼容"};
+        const labels = en ? {references:"References", tables:"Enhanced tables", math:"Math", figures:"Figure text"}
+                          : {references:"参考文献", tables:"增强表格", math:"数学兼容", figures:"图内文字"};
         const status = en
           ? {none:"No matching content", native:"Native processing", ocr:"Skipped for OCR or scanned pages",
              rotated:"Rotated or cropped page", fuse:"Possible false match, skipping disabled", unknown:"No details reported"}
@@ -1589,7 +1589,7 @@
         for (const key of Object.keys(labels)) {
           const item = effects[key];
           if (!item) continue;
-          const {count=0, preserved=0, rules=0, fonts=0} = item;
+          const {count=0, preserved=0, rules=0, fonts=0, figures=0, uncertain=0} = item;
           let text = Object.hasOwn(status, item.status) ? status[item.status] : status.unknown;
           if (item.status === "applied") {
             if (key === "references") text = en ? "Kept "+count+" fragments" : "保留 "+count+" 个片段";
@@ -1597,6 +1597,8 @@
               "选中 "+count+" 个文本单元，整表保留 "+preserved+" 个";
             if (key === "math") text = en ? "Protected runs "+count+", adjusted lines "+rules+", added font patterns "+fonts :
               "保护 "+count+" 处变量，调整 "+rules+" 条线，扩展 "+fonts+" 个字体模式";
+            if (key === "figures") text = en ? "Kept "+count+" text lines in "+figures+" figures, "+uncertain+" uncertain lines translated" :
+              "在 "+figures+" 个图中保留 "+count+" 行原文，"+uncertain+" 行无法确定、按原逻辑处理";
           }
           lines.push("<div>"+escapeHtml(labels[key]+" · "+text)+"</div>");
         }

@@ -3,7 +3,10 @@ import { getString } from "../utils/locale";
 import { version as pluginVersion } from "../../package.json";
 import { FileProcessor } from "./pdf2zhFileProcessor";
 import { tableModeFromPref, supportsTableMode } from "./pdf2zhTableMode";
-import { supportsReferenceSkip } from "./pdf2zhReferenceSkip";
+import {
+    supportsFigureTextProtection,
+    supportsReferenceSkip,
+} from "./pdf2zhReferenceSkip";
 import {
     needsDeepSeekFlashPatch,
     supportsDeepSeekFlashPatch,
@@ -76,6 +79,7 @@ export class PDF2zhHelperFactory {
     // server 提示「复用了磁盘上保存的 API Key」时只弹一次，避免批量翻译刷屏。
     private static readonly serverWarningsShown = new Set<string>();
     private static readonly referenceFallbackNotices = new Set<string>();
+    private static readonly figureFallbackNotices = new Set<string>();
 
     // **** 由hooks.ts调用, main entries *****
     static async processWorker(
@@ -718,6 +722,9 @@ export class PDF2zhHelperFactory {
             const wantsReferenceSkip =
                 config.engine === "pdf2zh_next" &&
                 config.skipReferences === "true";
+            const wantsFigureText =
+                config.engine === "pdf2zh_next" &&
+                config.skipFigureTextTranslation === "true";
             const wantsFlashPatch =
                 config.engine === "pdf2zh_next" &&
                 needsDeepSeekFlashPatch(llmApiConfig);
@@ -771,6 +778,7 @@ export class PDF2zhHelperFactory {
                 wantsBingEdge ||
                 wantsTableMode ||
                 wantsReferenceSkip ||
+                wantsFigureText ||
                 wantsFlashPatch ||
                 wantsCustomService
             ) {
@@ -930,11 +938,33 @@ export class PDF2zhHelperFactory {
                 } else {
                     delete requestBody.skipReferences;
                 }
+                if (!wantsFigureText) {
+                    delete requestBody.skipFigureTextTranslation;
+                } else if (supportsFigureTextProtection(capabilities)) {
+                    this.figureFallbackNotices.delete(serverUrl);
+                } else {
+                    delete requestBody.skipFigureTextTranslation;
+                    if (!this.figureFallbackNotices.has(serverUrl)) {
+                        this.figureFallbackNotices.add(serverUrl);
+                        new ztoolkit.ProgressWindow(
+                            getString("operation-progress-title"),
+                            { closeOtherProgressWindows: false },
+                        )
+                            .createLine({
+                                text: getString(
+                                    "operation-figure-native-fallback",
+                                ),
+                                type: "default",
+                            })
+                            .show();
+                    }
+                }
             } else {
                 if (!preserveVerified) {
                     delete requestBody.tableMode;
                 }
                 delete requestBody.skipReferences;
+                delete requestBody.skipFigureTextTranslation;
             }
             // 如果有激活的 LLM API 配置，添加到请求中
             delete requestBody.hybridUseGLM;
@@ -1973,6 +2003,11 @@ export class PDF2zhHelperFactory {
                 getPref("enhanceCompatibility")?.toString() || "",
             translateTableText: getPref("translateTableText")?.toString() || "",
             skipReferences: getPref("skipReferences") === true ? "true" : "",
+            skipFigureTextTranslation:
+                getPref("ocr") !== true &&
+                getPref("skipFigureTextTranslation") === true
+                    ? "true"
+                    : "",
             tableMode: tableModeFromPref(
                 getPref("ocr") === true ? false : getPref("prettierTables"),
                 getPref("translateTableText"),

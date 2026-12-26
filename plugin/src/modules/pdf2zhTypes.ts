@@ -71,6 +71,7 @@ export interface ServerConfig {
     mathCompatibility?: string;
     translateTableText: string;
     skipReferences: string;
+    skipFigureTextTranslation: string;
     tableMode?: import("./pdf2zhTableMode").TableMode | "";
     ignoreCache: string;
     onlyIncludeTranslatedPage: string;

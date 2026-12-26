@@ -1294,6 +1294,46 @@ test("a capability-check outage is reported before sending the PDF", async () =>
     assert.equal(calls.posts, 0);
 });
 
+test("figure text option follows Server support and forced OCR", async () => {
+    const send = async (prefs: Record<string, unknown>, health: object) => {
+        let body: Record<string, unknown> = {};
+        const run = harness(
+            async () => ({ status: 200, data: { status: "ok", ...health } }),
+            async (options: RequestInit) => {
+                body = JSON.parse(String(options.body));
+                throw new TypeError("stop after capture");
+            },
+        );
+        Object.assign(run.prefs, { mono: true, ...prefs });
+        await run.helper
+            .sendRequest(
+                { fileName: "paper.pdf", base64: "offline-fixture" },
+                {
+                    ...run.readServerConfig(),
+                    serverUrl: "http://localhost:8890/",
+                    engine: "pdf2zh_next",
+                    next_service: "openai",
+                    tableMode: "",
+                },
+                "translate",
+            )
+            .catch(() => undefined);
+        assert.equal(run.calls.posts > 0, true);
+        return { body, notices: run.notices };
+    };
+    const on = { skipFigureTextTranslation: true };
+    const supported = await send(on, { figureTextProtection: true });
+    assert.equal(supported.body.skipFigureTextTranslation, "true");
+    assert.equal(supported.notices.length, 0);
+    const old = await send(on, {});
+    assert.equal("skipFigureTextTranslation" in old.body, false);
+    assert.match(old.notices[0].text, /operation-figure-native-fallback/);
+    for (const prefs of [{}, { ...on, ocr: true }]) {
+        const off = await send(prefs, { figureTextProtection: true });
+        assert.equal("skipFigureTextTranslation" in off.body, false);
+    }
+});
+
 test("missing and non-PDF attachments produce different preparation messages", async () => {
     const { helper, validatePDFAttachment } = harness(async () => ({}));
     const item = {};

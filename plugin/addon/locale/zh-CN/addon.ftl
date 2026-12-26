@@ -53,6 +53,7 @@ operation-error-completed-no-files = Server 已标记任务完成，但没有返
 operation-table-native-fallback = 当前 Server 不支持所选的增强表格模式。本次使用普通表格翻译。
 operation-error-partial-attachments = 已导入 { $attached }/{ $total } 个附件。请在 Server 输出目录中检查其余文件。
 operation-reference-native-fallback = 当前 Server 不支持跳过参考文献，本次会正常翻译参考文献。
+operation-figure-native-fallback = 当前 Server 不支持保留图片内部文字，本次会按原有方式翻译。请更新 Server。
 
 operation-error-no-attachments = 没有附件导入 Zotero。请先检查 Server 输出目录，找到文件后可手动添加。
 operation-error-no-attachment = 所选条目没有可用的 PDF 附件。请先添加 PDF，或直接选择 PDF 附件。

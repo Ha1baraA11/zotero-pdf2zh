@@ -341,6 +341,7 @@ class Config:
         self.disable_rich_text_translate = stringToBoolean(request_data.get('disableRichTextTranslate', False))
         self.translate_table_text = stringToBoolean(request_data.get('translateTableText', False))
         self.skip_references = stringToBoolean(request_data.get('skipReferences', False)) and self.engine == pdf2zh_next
+        self.skip_figure_text = stringToBoolean(request_data.get('skipFigureTextTranslation', False)) and self.engine == pdf2zh_next
         local = self.engine == pdf2zh_next and self.service == "hymt-local"
         extra = {} if local else (request_data.get('llm_api') or {}).get('extraData') or {}
         requested_math = request_data.get('mathCompatibility', extra.get('mathCompatibility', False) if isinstance(extra, dict) else False)
@@ -368,6 +369,9 @@ class Config:
         if self.ocr and self.math_compatibility:
             self.ocr_fallbacks.append("math")
             self.math_compatibility = False
+        if self.ocr and self.skip_figure_text:
+            self.ocr_fallbacks.append("figures")
+            self.skip_figure_text = False
         if self.table_mode is not None:
             self.translate_table_text = False
         self.ignore_cache = stringToBoolean(request_data.get('ignoreCache', False))

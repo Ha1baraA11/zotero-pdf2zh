@@ -8,7 +8,8 @@ import tempfile
 
 ENV = "ZOTERO_PDF2ZH_REPORT_DIR"
 COUNTERS = {"references": ("count",), "tables": ("count", "preserved"),
-            "math": ("count", "rules", "fonts")}
+            "math": ("count", "rules", "fonts"),
+            "figures": ("count", "figures", "captions", "uncertain")}
 STATES = {"none", "native", "applied", "ocr", "fuse", "rotated"}
 
 
@@ -67,7 +68,8 @@ def _collect(folder, kind):
 def job_report(config, effects):
     requested = [key for key, enabled in (
         ("references", config.skip_references), ("tables", config.table_mode),
-        ("math", config.math_compatibility)) if enabled]
+        ("math", config.math_compatibility),
+        ("figures", config.skip_figure_text)) if enabled]
     if not requested:
         yield {}
         return

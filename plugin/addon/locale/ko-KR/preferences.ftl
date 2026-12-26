@@ -93,6 +93,8 @@ pref-disableRichTextTranslate = 서식 있는 텍스트 번역 끄기
 pref-enhanceCompatibility = 호환성 강화 (정리와 서식 번역을 건너뛰며 번역이 먼저 올 수 있음)
 pref-translateTableText = 표 안의 텍스트 번역 (실험적)
 pref-skipReferences = 참고 문헌 목록 번역 건너뛰기 (실험적, 본문 인용에는 영향 없음)
+pref-skipFigureTextTranslation = 그림 내부 텍스트 번역 건너뛰기 (실험적)
+pref-skipFigureTextTranslation-description = 이미지, 구조도, 차트 내부의 원문과 배치를 유지합니다. 그림 설명과 본문은 정상적으로 번역하여 글자 겹침을 방지합니다.
 pref-prettierTables = 표 레이아웃 개선
 pref-onlyIncludeTranslatedPage = 페이지 선택 시 번역한 페이지만 유지
 
@@ -137,7 +139,7 @@ pref-notice-gitee-label = 🌷 Gitee
 pref-notice-docs-label = 🌷 문서
 pref-notice-free = 🌷 이 플러그인은 무료 오픈 소스입니다. 프로젝트 홈페이지에서 커뮤니티 링크를 확인하세요.
 
-pref-ocrConflict = 강제 OCR 사용 시 기존 설정을 유지한 채 고급 표와 수식 호환을 일시 중지합니다. 기본 표 텍스트 번역은 사용할 수 있습니다.
+pref-ocrConflict = 강제 OCR 사용 시 기존 설정을 유지한 채 고급 표, 수식 호환, 그림 텍스트 유지를 일시 중지합니다. 기본 표 텍스트 번역은 사용할 수 있습니다.
 
 pref-openai-compatible =
     .label = OpenAI 호환

@@ -52,6 +52,7 @@ operation-error-completed-no-files = 완료된 작업에서 파일을 받지 못
 operation-table-native-fallback = 서버가 고급 표 기능을 지원하지 않아 기본 모드로 번역합니다.
 operation-error-partial-attachments = { $total }개 중 { $attached }개를 가져왔습니다. 나머지는 출력 폴더에서 확인하세요.
 operation-reference-native-fallback = 서버가 참고 문헌 건너뛰기를 지원하지 않아 참고 문헌도 번역합니다.
+operation-figure-native-fallback = 서버가 그림 내부 텍스트 유지를 지원하지 않아 기존 방식으로 번역합니다. 서버를 업데이트하세요.
 
 operation-error-no-attachments = 첨부 파일을 가져오지 못했습니다. 출력 폴더에 파일이 있으면 직접 추가하세요.
 operation-error-no-attachment = 사용할 수 있는 PDF가 없습니다. PDF를 추가하거나 직접 선택하세요.

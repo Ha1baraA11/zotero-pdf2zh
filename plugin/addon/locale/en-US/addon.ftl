@@ -53,6 +53,7 @@ operation-error-completed-no-files = The Server marked the task complete but ret
 operation-table-native-fallback = This Server does not support the selected enhanced table mode. Standard table translation is used for this task.
 operation-error-partial-attachments = Imported { $attached } of { $total } attachments. Check the Server output folder for the remaining files.
 operation-reference-native-fallback = This Server cannot skip references. References will be translated for this task.
+operation-figure-native-fallback = This Server cannot preserve text inside figures. It will be translated as before. Please update the Server.
 
 operation-error-no-attachments = No attachments were imported into Zotero. Check the Server output folder and add the files manually if available.
 operation-error-no-attachment = The selected item has no usable PDF attachment. Add a PDF or select a PDF attachment directly.

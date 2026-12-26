@@ -93,6 +93,8 @@ pref-disableRichTextTranslate = Disable rich text translation (may improve compa
 pref-enhanceCompatibility = Enhance compatibility (enables skip clean / disable rich text and may force translation first)
 pref-translateTableText = Translate table text (experimental)
 pref-skipReferences = Skip reference list translation (experimental; keeps in-text citations)
+pref-skipFigureTextTranslation = Preserve Text Inside Figures (Experimental)
+pref-skipFigureTextTranslation-description = Keeps the original text and layout inside images, diagrams and charts. Captions and body text are still translated, so translations no longer overlap figure labels.
 pref-prettierTables = Prettier tables
 pref-onlyIncludeTranslatedPage = Keep only translated pages when selecting or skipping pages
 
@@ -137,7 +139,7 @@ pref-notice-gitee-label = 🌷 Gitee:
 pref-notice-docs-label = 🌷 Docs:
 pref-notice-free = 🌷 This plugin is free and open source. Visit the repository for community links.
 
-pref-ocrConflict = Forced OCR pauses enhanced tables and math compatibility. Your preferences are saved. Native table text translation remains available.
+pref-ocrConflict = Forced OCR pauses enhanced tables, math compatibility and figure text protection. Your preferences are saved. Native table text translation remains available.
 
 pref-openai-compatible =
     .label = OpenAI-compatible

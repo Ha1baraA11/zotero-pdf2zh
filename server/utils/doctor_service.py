@@ -74,7 +74,7 @@ def task_diagnostic_report(item, lines, *, server_version="", log_path="", lang=
     cfg = item.get('config') or {}
     if isinstance(cfg, dict):
         for key in ('sourceLang', 'targetLang', 'outputTypes', 'dualMode', 'noWatermark', 'ocr',
-                    'noDual', 'noMono', 'tableMode', 'mathCompatibility', 'skipReferences', 'translateTableText'):
+                    'noDual', 'noMono', 'tableMode', 'mathCompatibility', 'skipReferences', 'skipFigureTextTranslation', 'translateTableText'):
             if key in cfg:
                 report.append(f"{key}: {clean(cfg[key])}")
     result = item.get('result') or {}

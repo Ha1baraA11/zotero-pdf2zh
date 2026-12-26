@@ -162,6 +162,9 @@ function bindPrefEvents() {
     const math = doc.getElementById(
         `zotero-prefpane-${config.addonRef}-mathCompatibility`,
     ) as XUL.Checkbox | null;
+    const figureText = doc.getElementById(
+        `zotero-prefpane-${config.addonRef}-skipFigureTextTranslation`,
+    ) as XUL.Checkbox | null;
     const conflict = doc.getElementById(
         `zotero-prefpane-${config.addonRef}-ocrConflict`,
     );
@@ -169,6 +172,7 @@ function bindPrefEvents() {
         if (prettierTableCheckbox)
             prettierTableCheckbox.disabled = ocr || !tables;
         if (math) math.disabled = ocr;
+        if (figureText) figureText.disabled = ocr;
         if (conflict) conflict.hidden = !ocr;
     };
     syncOptions(

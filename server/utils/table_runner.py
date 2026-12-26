@@ -81,6 +81,7 @@ def main():
     from utils.table_process import install_table_process_policy
     from utils.table_mode import parse_table_mode
     from utils.math_compat import FLAG as MATH_FLAG
+    from utils.figure_layout import FLAG as FIGURE_FLAG
     from utils.table_runtime import (
         REFERENCE_FLAG,
         table_policy_supported,
@@ -103,6 +104,9 @@ def main():
         sys.argv.pop(1)
     math_compat = len(sys.argv) > 1 and sys.argv[1] == MATH_FLAG
     if math_compat:
+        sys.argv.pop(1)
+    figure_text = len(sys.argv) > 1 and sys.argv[1] == FIGURE_FLAG
+    if figure_text:
         sys.argv.pop(1)
     from utils.bing_edge import FLAG as EDGE_FLAG
     edge = len(sys.argv) > 1 and sys.argv[1] == EDGE_FLAG
@@ -137,12 +141,13 @@ def main():
     try:
         # The parent handles debug/in-process translation. The composed
         # process policy also reinstalls hooks in fork/spawn child workers.
-        if mode or reference_skip or flash_patch or effort_patch or math_compat or edge or provider:
+        if mode or reference_skip or flash_patch or effort_patch or math_compat or edge or provider or figure_text:
             restores.append(
                 install_table_process_policy(
                     mode, reference_skip=reference_skip,
                     flash_patch=flash_patch or effort_patch,
                     **({"math_compat": True} if math_compat else {}),
+                    **({"figure_text": True} if figure_text else {}),
                     **({"provider": provider} if provider else {}),
                     **({"edge": True} if edge else {}),
                 )

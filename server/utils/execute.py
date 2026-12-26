@@ -183,7 +183,12 @@ _REF_SKIP_MESSAGES = {
 }
 
 # 增强表格降级标记(table_runner 子进程), 同样翻译成任务消息。
-_TABLE_SKIP_MARKER_RE = re.compile(r"\[ZOTERO:TABLE-SKIP\] native")
+_FALLBACK_MARKERS = (
+    (re.compile(r"\[ZOTERO:TABLE-SKIP\] native"),
+     "增强表格未生效：当前 BabelDOC 版本未验证，本次按原生表格翻译"),
+    (re.compile(r"\[ZOTERO:FIGURE-SKIP\] native"),
+     "图片内部文字保护未生效：当前 pdf2zh_next/BabelDOC 版本组合未经验证，本次按原生翻译"),
+)
 
 
 def _report_reference_skip_status(task_id, marker):
@@ -541,8 +546,9 @@ def _parse_progress(text, task_id):
 
     for marker in _REF_SKIP_MARKER_RE.finditer(clean):
         _report_reference_skip_status(task_id, marker)
-    if _TABLE_SKIP_MARKER_RE.search(clean):
-        text = "增强表格未生效：当前 BabelDOC 版本未验证，本次按原生表格翻译"
+    for pattern, text in _FALLBACK_MARKERS:
+        if not pattern.search(clean):
+            continue
         task = task_manager.get_task(task_id) or {}
         warnings = [w for w in (task.get("warnings") or []) if w != text]
         warnings.append(text)

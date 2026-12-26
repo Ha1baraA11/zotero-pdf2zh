@@ -93,6 +93,8 @@ pref-disableRichTextTranslate = Désactiver la traduction du texte enrichi
 pref-enhanceCompatibility = Compatibilité renforcée (sans nettoyage ni texte enrichi, traduction parfois placée en premier)
 pref-translateTableText = Traduire les tableaux (expérimental)
 pref-skipReferences = Conserver la bibliographie originale sans modifier les citations (expérimental)
+pref-skipFigureTextTranslation = Conserver le texte dans les figures (expérimental)
+pref-skipFigureTextTranslation-description = Conserve le texte et la mise en page d’origine des images, schémas et graphiques. Les légendes et le corps du texte restent traduits, sans chevauchement.
 pref-prettierTables = Améliorer la mise en page des tableaux
 pref-onlyIncludeTranslatedPage = Ne conserver que les pages traduites en cas de sélection de pages
 
@@ -137,7 +139,7 @@ pref-notice-gitee-label = 🌷 Gitee
 pref-notice-docs-label = 🌷 Documentation
 pref-notice-free = 🌷 Cette extension est gratuite et open source. Retrouvez les liens de la communauté sur la page du projet.
 
-pref-ocrConflict = L’OCR forcée suspend les tableaux avancés et le mode mathématique sans modifier vos préférences. La traduction native des tableaux reste disponible.
+pref-ocrConflict = L’OCR forcée suspend les tableaux avancés, le mode mathématique et la conservation du texte des figures sans modifier vos préférences. La traduction native des tableaux reste disponible.
 
 pref-openai-compatible =
     .label = Compatible OpenAI

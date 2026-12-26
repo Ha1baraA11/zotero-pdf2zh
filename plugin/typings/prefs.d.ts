@@ -52,6 +52,7 @@ declare namespace _ZoteroTypes {
       "translateTableText": boolean;
       "prettierTables": boolean;
       "skipReferences": boolean;
+      "skipFigureTextTranslation": boolean;
       "ignoreCache": boolean;
       "onlyIncludeTranslatedPage": boolean;
       "wenyi.prompt_genre": string;

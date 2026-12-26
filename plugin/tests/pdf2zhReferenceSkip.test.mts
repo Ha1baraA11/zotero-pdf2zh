@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { supportsReferenceSkip } from "../src/modules/pdf2zhReferenceSkip.ts";
+import {
+    supportsFigureTextProtection,
+    supportsReferenceSkip,
+} from "../src/modules/pdf2zhReferenceSkip.ts";
 
 test("old and malformed Servers cannot activate Reference Skip", () => {
     for (const value of [
@@ -17,6 +20,16 @@ test("old and malformed Servers cannot activate Reference Skip", () => {
     }
     assert.equal(
         supportsReferenceSkip({ status: "ok", referenceSkip: true }),
+        true,
+    );
+});
+
+test("only an explicit Server capability enables figure text protection", () => {
+    for (const value of [null, [], {}, { figureTextProtection: "true" }]) {
+        assert.equal(supportsFigureTextProtection(value), false);
+    }
+    assert.equal(
+        supportsFigureTextProtection({ figureTextProtection: true }),
         true,
     );
 });

@@ -506,6 +506,7 @@ class PDFTranslator:
             'outputDir': os.path.abspath(output_folder),
             'tableModes': list(TABLE_MODES),
             'referenceSkip': True,  # Protocol support; engine version checked per job.
+            'figureTextProtection': True,  # Protocol support; engine version checked per job.
             'deepseekFlashThinkingPatch': True,  # Runtime validated per job.
             'engines': ['pdf2zh', 'pdf2zh_next', 'wenyi'],  # Runtime validated per job.
             'supportsGlossaryUpload': True,
@@ -855,7 +856,7 @@ class PDFTranslator:
             config_summary['dualMode'] = config.dual_mode
             config_summary['noWatermark'] = config.no_watermark
             config_summary['ocr'] = config.ocr or config.auto_ocr
-            for key, attribute in {'noDual':'no_dual', 'noMono':'no_mono', 'tableMode':'table_mode', 'mathCompatibility':'math_compatibility', 'skipReferences':'skip_references', 'translateTableText':'translate_table_text'}.items():
+            for key, attribute in {'noDual':'no_dual', 'noMono':'no_mono', 'tableMode':'table_mode', 'mathCompatibility':'math_compatibility', 'skipReferences':'skip_references', 'skipFigureTextTranslation':'skip_figure_text', 'translateTableText':'translate_table_text'}.items():
                 config_summary[key] = getattr(config, attribute, None)
             config_summary['poolSize'] = config.pool_size
         if config.skip_last_pages and config.skip_last_pages > 0:
@@ -2254,6 +2255,11 @@ class PDFTranslator:
                 print('⚠️ 参考文献跳过需要 Python 引擎；Windows 独立 EXE 本次使用原生翻译。')
             else:
                 cmd.append('--zotero-reference-skip')
+        if config.skip_figure_text:
+            if uses_exe:
+                print('⚠️ 图片内部文字保护需要 Python 引擎；Windows 独立 EXE 本次使用原生翻译。')
+            else:
+                cmd.append('--zotero-figure-text')
         if config.ignore_cache:
             # 跳过翻译缓存: 每次都真实请求翻译服务(用户显式选择, 默认关闭)。
             cmd.append('--ignore-cache')
@@ -2275,6 +2281,8 @@ class PDFTranslator:
                 effects["references"] = {"status": "native"}
             if config.math_compatibility:
                 effects["math"] = {"status": "native"}
+            if config.skip_figure_text:
+                effects["figures"] = {"status": "native"}
             cmd = [f"{args.winexe_path}"] + cmd[1:]  # Windows可执行文件
             # 将所有是路径的字段, 改为os.path.normpath
             cmd = [os.path.normpath(arg) if os.path.isfile(arg) or os.path.isdir(arg) else arg for arg in cmd]

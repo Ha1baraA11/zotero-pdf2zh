@@ -52,6 +52,7 @@ operation-error-completed-no-files = 処理は完了しましたが、ファイ�
 operation-table-native-fallback = このサーバーは表の拡張機能に対応していないため、標準モードで翻訳します。
 operation-error-partial-attachments = { $total } 件中 { $attached } 件を取り込みました。残りは出力先を確認してください。
 operation-reference-native-fallback = このサーバーは参考文献の除外に対応していないため、参考文献も翻訳します。
+operation-figure-native-fallback = このサーバーは図中の文字の保持に対応していないため、従来どおり翻訳します。サーバーを更新してください。
 
 operation-error-no-attachments = 添付ファイルを取り込めませんでした。出力先にファイルがあれば手動で追加してください。
 operation-error-no-attachment = 利用できる PDF がありません。PDF を追加するか直接選択してください。

@@ -13,6 +13,11 @@ from utils.table_runtime import (
 )
 from utils.table_mode import parse_table_mode
 from utils.math_compat import install_math_policy
+from utils.figure_layout import (
+    install_figure_layout_policy,
+    policy_supported as figure_policy_supported,
+    warn_native_fallback as warn_figure_fallback,
+)
 from utils.deepseek_flash_patch import install_deepseek_flash_patch
 from utils.reference_skip import (
     install_reference_skip_policy,
@@ -24,7 +29,7 @@ _native_worker = None
 _parent_restore = None
 
 
-def _install_policies(mode, reference_skip, flash_patch=False, math_compat=False, edge=False, provider=None):
+def _install_policies(mode, reference_skip, flash_patch=False, math_compat=False, edge=False, provider=None, figure_text=False):
     restores = []
     try:
         if provider:
@@ -46,6 +51,9 @@ def _install_policies(mode, reference_skip, flash_patch=False, math_compat=False
         # Table process_page wraps the reference filter, not vice versa.
         if reference_skip:
             restores.append(install_reference_skip_policy())
+        # Outside references, inside tables: a table keeps its own policy.
+        if figure_text:
+            restores.append(install_figure_layout_policy())
         if mode:
             restores.append(install_table_policy(mode))
     except Exception:
@@ -61,21 +69,21 @@ def _install_policies(mode, reference_skip, flash_patch=False, math_compat=False
 
 
 def _run_table_worker(
-    mode, *args, reference_skip=False, flash_patch=False, math_compat=False, edge=False, provider=None, **kwargs
+    mode, *args, reference_skip=False, flash_patch=False, math_compat=False, edge=False, provider=None, figure_text=False, **kwargs
 ):
     from pdf2zh_next import high_level
 
     native = _native_worker or high_level._translate_wrapper
     if _parent_restore is not None:
         _parent_restore()
-    restore = _install_policies(mode, reference_skip, flash_patch, math_compat, edge, provider)
+    restore = _install_policies(mode, reference_skip, flash_patch, math_compat, edge, provider, figure_text)
     try:
         return native(*args, **kwargs)
     finally:
         restore()
 
 
-def install_table_process_policy(mode, reference_skip=False, flash_patch=False, math_compat=False, edge=False, provider=None):
+def install_table_process_policy(mode, reference_skip=False, flash_patch=False, math_compat=False, edge=False, provider=None, figure_text=False):
     parse_table_mode(mode)
     if mode and not table_policy_supported():
         warn_native_table_fallback()
@@ -83,7 +91,10 @@ def install_table_process_policy(mode, reference_skip=False, flash_patch=False, 
     if reference_skip and not reference_policy_supported():
         warn_reference_fallback()
         reference_skip = False
-    if not mode and not reference_skip and not flash_patch and not math_compat and not edge and not provider:
+    if figure_text and not figure_policy_supported():
+        warn_figure_fallback()
+        figure_text = False
+    if not mode and not reference_skip and not flash_patch and not math_compat and not edge and not provider and not figure_text:
         return lambda: None
 
     from pdf2zh_next import high_level
@@ -91,12 +102,12 @@ def install_table_process_policy(mode, reference_skip=False, flash_patch=False, 
     global _native_worker, _parent_restore
     if _native_worker is not None:
         raise RuntimeError("BabelDOC process policy is already installed")
-    restore_policy = _install_policies(mode, reference_skip, flash_patch, math_compat, edge, provider)
+    restore_policy = _install_policies(mode, reference_skip, flash_patch, math_compat, edge, provider, figure_text)
     native = high_level._translate_wrapper
     _native_worker, _parent_restore = native, restore_policy
     high_level._translate_wrapper = partial(
         _run_table_worker, mode,
-        reference_skip=reference_skip, flash_patch=flash_patch, math_compat=math_compat, edge=edge, provider=provider,
+        reference_skip=reference_skip, flash_patch=flash_patch, math_compat=math_compat, edge=edge, provider=provider, figure_text=figure_text,
     )
 
     def restore():

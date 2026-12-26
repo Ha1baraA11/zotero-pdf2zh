@@ -42,6 +42,7 @@ from utils.table_layout import (
 from utils.table_images import avoid_images, image_boxes, overlaps, rect
 from utils.table_mode import parse_table_mode
 from utils.math_compat import FLAG as MATH_FLAG
+from utils.figure_layout import FLAG as FIGURE_FLAG
 from utils.table_semantics import group_table_semantics
 from utils.table_structure import (
     atomic_label_translation,
@@ -140,6 +141,7 @@ def prepare_table_runtime_command(command, *, native_console=False, env=None):
         and REFERENCE_FLAG not in command
         and FLASH_PATCH_FLAG not in command
         and MATH_FLAG not in command
+        and FIGURE_FLAG not in command
         and EFFORT_PATCH_FLAG not in command
     ):
         return command
@@ -162,6 +164,9 @@ def prepare_table_runtime_command(command, *, native_console=False, env=None):
     math_compat = MATH_FLAG in args
     if math_compat:
         args.remove(MATH_FLAG)
+    figure_text = FIGURE_FLAG in args
+    if figure_text:
+        args.remove(FIGURE_FLAG)
     reference_skip = REFERENCE_FLAG in args
     if reference_skip:
         args.remove(REFERENCE_FLAG)
@@ -177,7 +182,7 @@ def prepare_table_runtime_command(command, *, native_console=False, env=None):
             raise ValueError("Missing table mode")
         mode = parse_table_mode(args[index + 1])
         del args[index : index + 2]
-    if not native_console and not chat and not edge and not mode and not reference_skip and not flash_patch and not math_compat:
+    if not native_console and not chat and not edge and not mode and not reference_skip and not flash_patch and not math_compat and not figure_text:
         return args
     if not args:
         raise ValueError("Missing engine command")
@@ -199,6 +204,7 @@ def prepare_table_runtime_command(command, *, native_console=False, env=None):
         *([REFERENCE_FLAG] if reference_skip else []),
         *([FLASH_PATCH_FLAG] if flash_patch else []),
         *([MATH_FLAG] if math_compat else []),
+        *([FIGURE_FLAG] if figure_text else []),
         *([EDGE_FLAG] if edge else []),
         *chat, *engine_args,
     ]

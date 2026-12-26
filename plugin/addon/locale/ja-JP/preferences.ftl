@@ -93,6 +93,8 @@ pref-disableRichTextTranslate = 書式付きテキストの翻訳を無効化
 pref-enhanceCompatibility = 互換性を高める（クリーンアップと書式付き翻訳を無効化。訳文が先になる場合あり）
 pref-translateTableText = 表の文字を翻訳（実験的）
 pref-skipReferences = 参考文献一覧は翻訳しない（実験的。本文中の引用は除く）
+pref-skipFigureTextTranslation = 図の中の文字を翻訳しない（実験的）
+pref-skipFigureTextTranslation-description = 画像、構成図、グラフ内の元の文字と配置を保持します。図の説明文と本文は通常どおり翻訳し、文字の重なりを防ぎます。
 pref-prettierTables = 表のレイアウトを調整
 pref-onlyIncludeTranslatedPage = 対象のページを指定した場合は翻訳したページだけを残す
 
@@ -137,7 +139,7 @@ pref-notice-gitee-label = 🌷 Gitee
 pref-notice-docs-label = 🌷 ドキュメント
 pref-notice-free = 🌷 このプラグインは無料のオープンソースです。コミュニティへのリンクはプロジェクトページにあります。
 
-pref-ocrConflict = 強制 OCR 中は表の最適化と数式互換を一時停止し、設定は保持します。標準の表テキスト翻訳は使用できます。
+pref-ocrConflict = 強制 OCR 中は表の最適化、数式互換、図中の文字の保持を一時停止し、設定は保持します。標準の表テキスト翻訳は使用できます。
 
 pref-openai-compatible =
     .label = OpenAI 互換

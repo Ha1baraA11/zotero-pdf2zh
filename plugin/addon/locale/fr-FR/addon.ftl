@@ -52,6 +52,7 @@ operation-error-completed-no-files = Tâche terminée sans fichier. Vérifiez le
 operation-table-native-fallback = Ce serveur ne gère pas la mise en page avancée des tableaux. Le mode standard sera utilisé.
 operation-error-partial-attachments = { $attached } pièces jointes importées sur { $total }. Cherchez les autres dans le dossier de sortie.
 operation-reference-native-fallback = Ce serveur ne peut pas ignorer la bibliographie. Elle sera traduite.
+operation-figure-native-fallback = Ce serveur ne peut pas conserver le texte des figures. Il sera traduit comme auparavant. Mettez le serveur à jour.
 
 operation-error-no-attachments = Aucune pièce jointe importée. Si les fichiers se trouvent dans le dossier de sortie, ajoutez-les manuellement.
 operation-error-no-attachment = Aucune pièce jointe PDF utilisable. Ajoutez un PDF ou sélectionnez-le directement.
